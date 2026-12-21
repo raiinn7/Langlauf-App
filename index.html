@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Langlauf App</title>
-<meta name="claude:search" content="Karten-App für Langläufer mit allen Langlaufgebieten der Schweiz, Vorarlbergs und Liechtensteins. Punkte in Grün, Gelb und Rot zeigen die geschätzte Schneelage; Umschalter zwischen Karte, Grafik und Satellitenbild wie bei Google Maps. Detailkarte mit Schnee, Temperatur, Länge, Höhendifferenz und Anreise, Liste der offenen Loipen in der Nähe nach Fahrzeit mit Auto oder ÖV.">
+<meta name="claude:search" content="Karten-App für Langläufer mit allen Langlaufgebieten der Schweiz, Vorarlbergs und Liechtensteins. Punkte in Grün, Gelb und Rot zeigen die geschätzte Schneelage; Umschalter zwischen Karte, Winterkarte und Satellitenbild wie bei Google Maps. Detailkarte mit Schnee, Temperatur, Länge, Höhendifferenz und Anreise, Liste der offenen Loipen in der Nähe nach Fahrzeit mit Auto oder ÖV.">
 <meta name="theme-color" content="#0f2a44">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -61,7 +61,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
 .type{width:56px;height:56px;border-radius:10px;border:2px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.3);cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding:0 0 4px;font-weight:600;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .type[aria-pressed=true]{border-color:var(--me);outline:2px solid #fff}
 .t-karte{background:linear-gradient(135deg,#f4f1e8 0 40%,#9cc9ea 40% 55%,#e7e0cf 55% 70%,#c9dcb3 70%)}
-.t-grafik{background:linear-gradient(135deg,#e9eef2 0 30%,#fbfcfd 30% 52%,#a9d3f0 52% 64%,#fbfcfd 64%);color:#0f2a44;text-shadow:none}
+.t-winter{background:linear-gradient(135deg,#ffffff 0 45%,#b9d3ea 45% 58%,#eef3f8 58% 75%,#d5e1ec 75%);color:#0f2a44;text-shadow:none}
 .t-sat{background:linear-gradient(135deg,#2f4a2a 0 35%,#5b6e48 35% 50%,#e9eef2 50% 68%,#3b5f7d 68%)}
 .city{font:600 12px/1 Barlow,system-ui,sans-serif;color:#3b4a5a;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .land{font:600 15px/1 Barlow,system-ui,sans-serif;color:#8c99a6;white-space:nowrap;letter-spacing:.04em}
@@ -136,7 +136,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
     <div id="map" role="application" aria-label="Karte der Langlaufloipen"></div>
     <div class="types" role="group" aria-label="Kartentyp">
       <button class="type t-karte" id="t-karte" data-t="karte" aria-pressed="true">Karte</button>
-      <button class="type t-grafik" id="t-grafik" data-t="grafik" aria-pressed="false">Grafik</button>
+      <button class="type t-winter" id="t-winter" data-t="winter" aria-pressed="false">Winter</button>
       <button class="type t-sat" id="t-sat" data-t="sat" aria-pressed="false">Satellit</button>
     </div>
   </div>
@@ -174,7 +174,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
         <label class="tog"><input type="checkbox" id="showRed" checked> Rote Punkte anzeigen <small>(zu wenig Schnee)</small></label>
         <p class="msg" id="msg">Gib deinen Standort frei (runder Knopf über der Liste) oder tippe auf «Auf Karte wählen» und dann auf die Karte.</p>
         <ul class="list" id="list"></ul>
-        <p class="note">Prototyp V7: Schweizer Langlaufgebiete aus der Wikipedia-Liste der Schweizer Loipen, ergänzt mit der Gebietsliste von Loipen Schweiz / Romandie Ski de Fond und den Langlauf-Schneeberichten von MySwitzerland, dazu Vorarlberg und Liechtenstein mit Angaben der Tourismusregionen. ÖV-Fahrzeiten nach Österreich sind nur teilweise verfügbar. Die Farben zeigen die Schneelage, geschätzt aus Wettermodell-Daten (Schneehöhe, Temperatur, Regen). Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht – den Link findest du bei jeder Loipe. Karten: © swisstopo, © OpenStreetMap, Satellit © swisstopo / Esri, Grafik: swisstopo/BFS, Natural Earth.</p>
+        <p class="note">Prototyp V8: Schweizer Langlaufgebiete aus der Wikipedia-Liste der Schweizer Loipen, ergänzt mit der Gebietsliste von Loipen Schweiz / Romandie Ski de Fond und den Langlauf-Schneeberichten von MySwitzerland, dazu Vorarlberg und Liechtenstein mit Angaben der Tourismusregionen. ÖV-Fahrzeiten nach Österreich sind nur teilweise verfügbar. Die Farben zeigen die Schneelage, geschätzt aus Wettermodell-Daten (Schneehöhe, Temperatur, Regen). Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht – den Link findest du bei jeder Loipe. Karten: © swisstopo, © OpenStreetMap, Satellit © swisstopo / Esri; Ersatzkarte ohne Internet: swisstopo/BFS, Natural Earth.</p>
       </div>
       <div id="detView" class="det" hidden></div>
     </div>
@@ -509,7 +509,7 @@ const T = (u, o) => L.tileLayer(u, Object.assign({maxZoom:19, maxNativeZoom:18},
 const osm = T('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxNativeZoom:19, attribution:'© OpenStreetMap'});
 const TYPES = {
   karte: L.layerGroup([T(wmts('ch.swisstopo.pixelkarte-farbe'), {attribution:'© swisstopo'})]),
-  grafik: L.layerGroup([]),
+  winter: L.layerGroup([T(wmts('ch.swisstopo.pixelkarte-farbe-winter'), {attribution:'© swisstopo'})]),
   sat: L.layerGroup([
     T(ESRI + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', {maxNativeZoom:18, attribution:'Satellit © Esri'}),
     T(wmts('ch.swisstopo.swissimage'), {attribution:'© swisstopo SWISSIMAGE'}),
@@ -517,7 +517,7 @@ const TYPES = {
   ])
 };
 // Wenn die swisstopo-Karte nicht lädt, auf OpenStreetMap ausweichen
-for (const k of ['karte']) {
+for (const k of ['karte', 'winter']) {
   const lyr = TYPES[k].getLayers()[0]; let ok = 0, bad = 0;
   lyr.on('tileload', () => ok++);
   lyr.on('tileerror', () => { if (++bad > 6 && !ok && TYPES[k].hasLayer(lyr)) { TYPES[k].removeLayer(lyr); TYPES[k].addLayer(osm); } });
