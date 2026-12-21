@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Langlauf App</title>
-<meta name="claude:search" content="Karten-App für Langläufer mit allen Langlaufgebieten der Schweiz, Vorarlbergs und Liechtensteins. Punkte in Grün, Gelb und Rot zeigen die geschätzte Schneelage; Umschalter zwischen farbiger Karte und schlichter weisser Karte. Detailkarte mit Schnee, Temperatur, Länge, Höhendifferenz und Anreise, Liste der offenen Loipen in der Nähe nach Fahrzeit mit Auto oder ÖV.">
-<meta name="theme-color" content="#0f2a44">
+<meta name="claude:search" content="Karten-App für Langläufer mit allen Langlaufgebieten der Schweiz, Vorarlbergs und Liechtensteins. Punkte in Grün, Gelb und Rot zeigen die geschätzte Schneelage; Hell- und Dunkelmodus passen sich automatisch dem Gerät an. Detailkarte mit Schnee, Temperatur, Länge, Höhendifferenz und Anreise, Liste der offenen Loipen in der Nähe nach Fahrzeit mit Auto oder ÖV.">
+<meta name="theme-color" content="#0f2a44" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07121d" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,8 +19,9 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef3f7,#0a1520);--panel:light-dark(#ffffff,#112131);--ink:light-dark(#0c1b2a,#e6eef6);--mute:light-dark(#536273,#9aaec2);--line:light-dark(#dbe3ea,#22374b);--soft:light-dark(#f1f5f9,#18293b);--night:#0f2a44;--go:#18924a;--warn:#e3a300;--stop:#d3242c;--na:#8a97a6;--me:#1e6fff}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:#eef3f7;--panel:#ffffff;--ink:#0c1b2a;--mute:#536273;--line:#dbe3ea;--soft:#f1f5f9;--night:#0f2a44;--pri:#0f2a44;--pri-ink:#ffffff;--icon:#0f2a44;--grip:#c9d4de;--mapbg:#dfe7ee;--go:#18924a;--warn:#e3a300;--stop:#d3242c;--na:#8a97a6;--me:#1e6fff}
+/* Dunkelmodus: folgt automatisch der Einstellung des Geräts */
+@media (prefers-color-scheme:dark){:root{--bg:#0a1520;--panel:#132434;--ink:#e6eef6;--mute:#a3b6c8;--line:#2a4157;--soft:#1b2e41;--night:#07121d;--pri:#d6e4f2;--pri-ink:#0c1b2a;--icon:#e6eef6;--grip:#5a7590;--mapbg:#1a2633;--me:#5b9bff}}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
@@ -55,7 +57,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
 <style>
 .main{position:relative;display:grid;grid-template-columns:minmax(0,1fr);min-height:0}
 .mapwrap{position:relative;min-height:0}
-#map{position:absolute;inset:0;background:#dfe7ee;z-index:0}
+#map{position:absolute;inset:0;background:var(--mapbg);z-index:0}
 .leaflet-container{font:inherit}
 @media(pointer:coarse){.leaflet-control-zoom{display:none}}
 .selmark .ring{position:absolute;left:-19px;top:-19px;width:38px;height:38px;border-radius:50%;border:3px solid #0f2a44;box-shadow:0 0 0 3px #fff;animation:pulse 1.6s ease-out infinite}
@@ -69,13 +71,13 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
 .fab{position:absolute;right:12px;top:-66px;width:54px;height:54px;border-radius:50%;border:0;background:var(--panel);color:var(--me);box-shadow:0 2px 12px rgba(0,0,0,.3);display:grid;place-items:center;cursor:pointer}
 .fab svg{width:28px;height:28px;fill:currentColor}
 .sheet[data-s=full] .fab{display:none}
-.fab-l{right:auto;left:12px;color:var(--night)}
+.fab-l{right:auto;left:12px;color:var(--icon)}
 .sheet[data-s=hidden] .fab-l .i-close,.sheet:not([data-s=hidden]) .fab-l .i-list{display:none}
 .sheet[data-s=hidden] .fab{top:calc(-66px - env(safe-area-inset-bottom,0px))}
 @media(max-width:899px){.leaflet-control-scale{display:none}}
 @media(max-width:899px){#locate{display:none}.head{touch-action:none}.head h2{font-size:23px}.grip{min-height:34px;touch-action:none}}
 .grip{border:0;background:none;width:100%;min-height:30px;touch-action:none;cursor:pointer;display:grid;place-items:center}
-.grip::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--line)}
+.grip::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--grip)}
 .body{overflow-y:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 @media(min-width:900px){
   .main{grid-template-columns:minmax(0,1fr) 400px}
@@ -94,7 +96,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
 .travel{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px}
 .travel button{border:0;background:none;min-height:44px;border-radius:9px;font-weight:600;font-size:16px;cursor:pointer;color:var(--mute)}
 .travel button .ico{width:20px;height:20px;vertical-align:-4px}
-.travel button[aria-pressed=true]{background:var(--night);color:#fff}
+.travel button[aria-pressed=true]{background:var(--pri);color:var(--pri-ink)}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 10px;font-weight:600;cursor:pointer}
 .tog input{width:22px;height:22px;accent-color:var(--me);margin:0}
 .tog small{color:var(--mute);font-weight:500}
@@ -122,7 +124,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
 .trip div{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border-radius:10px;padding:10px 12px}
 .trip span{color:var(--mute);font-size:14px;text-align:right}
 .links{display:flex;flex-wrap:wrap;gap:8px}
-.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--night);color:#fff;text-decoration:none;font-weight:600}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--pri);color:var(--pri-ink);text-decoration:none;font-weight:600}
 .links a.sec{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
 </style>
 <div class="main">

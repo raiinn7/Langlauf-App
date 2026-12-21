@@ -6,6 +6,7 @@ Gemacht fürs Smartphone (läuft auch auf dem Laptop). Auf dem Handy über «Zum
 ## Funktionen
 
 - Karte: OpenStreetMap
+- Hell- und Dunkelmodus: passt sich automatisch der Einstellung des Handys an
 - 219 Langlaufgebiete in der Schweiz, 24 in Vorarlberg und 1 in Liechtenstein, Farben nach geschätzter Schneelage; rote Punkte ein- und ausblendbar
 - Detail pro Loipe: Schneehöhe, Neuschnee, Temperatur, Länge, Höhendifferenz, Anreise, Links zu Loipenbericht (bergfex, direkt die Seite des Gebiets; wo bergfex kein eigenes Gebiet führt, die Übersicht der Region), Schneebericht (MySwitzerland) und Website der Region
 - Handy: Liste öffnet sich über den Listen-Knopf unten links auf 2/3 der Höhe (sonst minimiert); nach unten wischen klappt sie zu, nach oben wischen öffnet sie ganz
@@ -30,4 +31,4 @@ Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht.
 
 ## Version
 
-V14 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.
+V15 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.
