@@ -5,7 +5,7 @@ Gemacht fürs Smartphone (läuft auch auf dem Laptop). Auf dem Handy über «Zum
 
 ## Funktionen
 
-- Karte mit Umschalter Karte / Winterkarte / Satellit (swisstopo, OpenStreetMap, Esri) und eigener Ersatzkarte, falls keine Kartenbilder laden
+- Zwei Kartenansichten: «Karte» (OpenStreetMap) und «Weiss» (eigene schlichte Grundkarte)
 - 219 Langlaufgebiete in der Schweiz, 24 in Vorarlberg und 1 in Liechtenstein, Farben nach geschätzter Schneelage; rote Punkte ein- und ausblendbar
 - Detail pro Loipe: Schneehöhe, Neuschnee, Temperatur, Länge, Höhendifferenz, Anreise, Links zu Loipenbericht (bergfex), Schneebericht (MySwitzerland) und Website der Region
 - Liste unten zum Hochziehen, runder Standort-Knopf, ausgewählte Loipe auf der Karte mit Namen markiert
@@ -23,8 +23,8 @@ Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht.
 - Vorarlberg: Websites der Tourismusregionen (bregenzerwald.at, montafon.at, kleinwalsertal.com, lechzuers.com, vorarlberg-alpenregion.at)
 - Wetter und Schnee: Open-Meteo
 - Fahrzeit Auto: OSRM; ÖV: transport.opendata.ch
-- Grundkarte: swiss-maps (swisstopo/BFS), Natural Earth
+- Karte: OpenStreetMap; weisse Karte: swiss-maps (swisstopo/BFS), Natural Earth
 
 ## Version
 
-V10 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.
+V11 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.
