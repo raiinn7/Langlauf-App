@@ -75,10 +75,16 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
 </style>
 <style>
 .sheet{position:absolute;left:0;right:0;bottom:0;height:44%;background:var(--panel);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.22);display:grid;grid-template-rows:auto minmax(0,1fr);z-index:700;transition:height .25s ease}
-.sheet[data-s=peek]{height:calc(150px + env(safe-area-inset-bottom,0px))}.sheet[data-s=half]{height:52%}.sheet[data-s=full]{height:calc(100% - 8px)}.sheet.drag{transition:none}
+.sheet[data-s=hidden]{height:0;box-shadow:none}.sheet[data-s=hidden] .grip,.sheet[data-s=hidden] .body{visibility:hidden}.sheet[data-s=peek]{height:calc(150px + env(safe-area-inset-bottom,0px))}.sheet[data-s=half]{height:52%}.sheet[data-s=full]{height:calc(100% - 8px)}.sheet.drag{transition:none}
 .fab{position:absolute;right:12px;top:-66px;width:54px;height:54px;border-radius:50%;border:0;background:var(--panel);color:var(--me);box-shadow:0 2px 12px rgba(0,0,0,.3);display:grid;place-items:center;cursor:pointer}
 .fab svg{width:28px;height:28px;fill:currentColor}
 .sheet[data-s=full] .fab{display:none}
+.fab-l{right:auto;left:12px;color:var(--night)}
+.sheet[data-s=hidden] .fab-l .i-close,.sheet:not([data-s=hidden]) .fab-l .i-list{display:none}
+.sheet[data-s=hidden] .fab{top:calc(-66px - env(safe-area-inset-bottom,0px))}
+.toast{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:650;background:var(--night);color:#fff;font-weight:600;padding:10px 16px;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.3);max-width:calc(100% - 32px);text-align:center}
+@media(min-width:900px){.toast{top:16px}}
+@media(max-width:899px){.leaflet-control-scale{display:none}}
 @media(max-width:899px){#locate{display:none}.head{touch-action:none}.head h2{font-size:23px}.grip{min-height:34px;touch-action:none}}
 .grip{border:0;background:none;width:100%;min-height:30px;touch-action:none;cursor:pointer;display:grid;place-items:center}
 .grip::before{content:"";width:44px;height:5px;border-radius:3px;background:var(--line)}
@@ -134,12 +140,14 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
 <div class="main">
   <div class="mapwrap">
     <div id="map" role="application" aria-label="Karte der Langlaufloipen"></div>
+    <div class="toast" id="toast" hidden>Tippe auf die Karte, wo du startest.</div>
     <div class="types" role="group" aria-label="Kartentyp">
       <button class="type t-karte" id="t-karte" data-t="karte" aria-pressed="true">Karte</button>
       <button class="type t-weiss" id="t-weiss" data-t="weiss" aria-pressed="false">Weiss</button>
     </div>
   </div>
-  <aside class="sheet" id="sheet" data-s="half">
+  <aside class="sheet" id="sheet" data-s="hidden">
+    <button class="fab fab-l" id="listBtn" aria-label="Liste öffnen"><svg class="i-list" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0zM8 4.5h13v2H8zM3 12a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0zm5-1h13v2H8zm-5 7.5a1.5 1.5 0 1 1 3 0 1.5 1.5 0 0 1-3 0zM8 17.5h13v2H8z"/></svg><svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.6 5.4 9l1.4-1.4 5.2 5.2 5.2-5.2L18.6 9z"/></svg></button>
     <button class="fab" id="fab" aria-label="Meinen Standort verwenden"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 3A9 9 0 0 0 13 3.06V1h-2v2.06A9 9 0 0 0 3.06 11H1v2h2.06A9 9 0 0 0 11 20.94V23h2v-2.06A9 9 0 0 0 20.94 13H23v-2h-2.06zM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14z"/></svg></button>
     <button class="grip" id="grip" aria-label="Liste vergrössern oder verkleinern"></button>
     <div class="body" id="body">
@@ -157,9 +165,9 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
           <button id="tr-oev" data-tr="oev" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-2.2 2.9L19.5 21h-2.3l-1.5-3H8.3l-1.5 3H4.5l1.7-3.1A3 3 0 0 1 4 15V6a3 3 0 0 1 3-3zm-1 4v4h12V7zm2 9a1.3 1.3 0 1 0 0-2.6A1.3 1.3 0 0 0 8 16zm8 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/></svg> ÖV</button>
         </div>
         <label class="tog"><input type="checkbox" id="showRed" checked> Rote Punkte anzeigen <small>(zu wenig Schnee)</small></label>
-        <p class="msg" id="msg">Gib deinen Standort frei (runder Knopf über der Liste) oder tippe auf «Auf Karte wählen» und dann auf die Karte.</p>
+        <p class="msg" id="msg">Gib deinen Standort frei (runder Knopf mit dem Fadenkreuz) oder tippe auf «Auf Karte wählen» und dann auf die Karte.</p>
         <ul class="list" id="list"></ul>
-        <p class="note">Prototyp V11: Schweizer Langlaufgebiete aus der Wikipedia-Liste der Schweizer Loipen, ergänzt mit der Gebietsliste von Loipen Schweiz / Romandie Ski de Fond und den Langlauf-Schneeberichten von MySwitzerland, dazu Vorarlberg und Liechtenstein mit Angaben der Tourismusregionen. ÖV-Fahrzeiten nach Österreich sind nur teilweise verfügbar. Die Farben zeigen die Schneelage, geschätzt aus Wettermodell-Daten (Schneehöhe, Temperatur, Regen). Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht – den Link findest du bei jeder Loipe. Karte: © OpenStreetMap-Mitwirkende; weisse Karte: swisstopo/BFS (swiss-maps), Natural Earth.</p>
+        <p class="note">Prototyp V12: Schweizer Langlaufgebiete aus der Wikipedia-Liste der Schweizer Loipen, ergänzt mit der Gebietsliste von Loipen Schweiz / Romandie Ski de Fond und den Langlauf-Schneeberichten von MySwitzerland, dazu Vorarlberg und Liechtenstein mit Angaben der Tourismusregionen. ÖV-Fahrzeiten nach Österreich sind nur teilweise verfügbar. Die Farben zeigen die Schneelage, geschätzt aus Wettermodell-Daten (Schneehöhe, Temperatur, Regen). Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht – den Link findest du bei jeder Loipe. Karte: © OpenStreetMap-Mitwirkende; weisse Karte: swisstopo/BFS (swiss-maps), Natural Earth.</p>
       </div>
       <div id="detView" class="det" hidden></div>
     </div>
@@ -534,7 +542,7 @@ function setMe(lat, lon, acc) {
     meAcc = L.circle([lat, lon], {radius:acc || 0, color:'#1e6fff', weight:1, fillOpacity:.12, interactive:false}).addTo(map);
     meDot = L.circleMarker([lat, lon], {radius:8, color:'#ffffff', weight:3, fillColor:'#1e6fff', fillOpacity:1}).bindTooltip('Dein Standort').addTo(map);
   } else { meDot.setLatLng([lat, lon]); meAcc.setLatLng([lat, lon]).setRadius(acc || 0); }
-  st.pick = false; $('#pick').classList.remove('on');
+  st.pick = false; $('#pick').classList.remove('on'); $('#toast').hidden = true;
   $('#msg').hidden = true;
   nearby();
 }
@@ -734,9 +742,11 @@ function closeDetail() {
 
 // ---------- Bedienung ----------
 const sheet = $('#sheet');
-const setSheet = s => { sheet.dataset.s = s; };
+const setSheet = s => { sheet.dataset.s = s; $('#listBtn').setAttribute('aria-label', s === 'hidden' ? 'Liste öffnen' : 'Liste schliessen'); };
+if (innerWidth < 900) setSheet('hidden'); else setSheet('half');
+$('#listBtn').onclick = () => setSheet(sheet.dataset.s === 'hidden' ? 'half' : 'hidden');
 const grip = $('#grip');
-grip.onclick = () => { if (grip.dataset.dragged) { delete grip.dataset.dragged; return; } setSheet(sheet.dataset.s === 'full' ? 'peek' : sheet.dataset.s === 'peek' ? 'half' : 'full'); };
+grip.onclick = () => { if (grip.dataset.dragged) { delete grip.dataset.dragged; return; } setSheet(sheet.dataset.s === 'full' ? 'half' : 'full'); };
 { // Liste mit dem Finger hoch- und runterziehen (Handy)
   let y0 = 0, h0 = 0, on = false, moved = false;
   const down = e => { if (innerWidth >= 900 || e.target.closest('button:not(.grip),select,input,label')) return; on = true; moved = false; y0 = e.clientY; h0 = sheet.offsetHeight; };
@@ -752,7 +762,7 @@ grip.onclick = () => { if (grip.dataset.dragged) { delete grip.dataset.dragged; 
     if (!moved) return;
     const H = sheet.parentElement.clientHeight, h = sheet.offsetHeight;
     sheet.classList.remove('drag'); sheet.style.height = '';
-    setSheet(h < H * .33 ? 'peek' : h < H * .74 ? 'half' : 'full');
+    setSheet(h < H * .3 ? 'hidden' : h < H * .74 ? 'half' : 'full');
     grip.dataset.dragged = '1'; setTimeout(() => delete grip.dataset.dragged, 300);
   };
   for (const el of [grip, $('.head')]) el.addEventListener('pointerdown', down);
@@ -779,7 +789,8 @@ $('#locate').onclick = () => {
 };
 $('#pick').onclick = () => {
   st.pick = !st.pick; $('#pick').classList.toggle('on', st.pick);
-  if (st.pick) { showMsg('Tippe jetzt auf die Karte, wo du startest.'); if (innerWidth < 900) setSheet('peek'); }
+  $('#toast').hidden = !st.pick;
+  if (st.pick) { showMsg('Tippe jetzt auf die Karte, wo du startest.'); if (innerWidth < 900) setSheet('hidden'); }
 };
 map.on('click', e => { if (st.pick) { setMe(e.latlng.lat, e.latlng.lng, 0); setSheet('half'); } });
 function showMsg(t) { const m = $('#msg'); m.textContent = t; m.hidden = false; }
