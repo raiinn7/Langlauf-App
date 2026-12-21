@@ -1,14 +1,14 @@
 # Langlauf App
 
 Web-App mit den Langlaufgebieten der Schweiz und Vorarlbergs auf einer Karte.
-Läuft im Browser auf Laptop, iPhone und Android; auf dem Handy über «Zum Home-Bildschirm» wie eine App nutzbar.
+Gemacht fürs Smartphone (läuft auch auf dem Laptop). Auf dem Handy über «Zum Home-Bildschirm» wie eine App nutzbar, mit eigenem App-Symbol.
 
 ## Funktionen
 
 - Karte mit Umschalter Karte / Grafik / Satellit (swisstopo, OpenStreetMap, Esri; Grafik = eigene Grundkarte ohne Internet-Kacheln)
-- 191 Langlaufgebiete in der Schweiz, 21 in Vorarlberg und 1 in Liechtenstein, Farben nach geschätzter Schneelage
-- Filter: alle / klassisch / skating
+- 219 Langlaufgebiete in der Schweiz, 24 in Vorarlberg und 1 in Liechtenstein, Farben nach geschätzter Schneelage; rote Punkte ein- und ausblendbar
 - Detail pro Loipe: Schneehöhe, Neuschnee, Temperatur, Länge, Höhendifferenz, Anreise, Links zu Loipenbericht (bergfex), Schneebericht (MySwitzerland) und Website der Region
+- Liste unten zum Hochziehen, runder Standort-Knopf, ausgewählte Loipe auf der Karte mit Namen markiert
 - Eigener Standort und Liste der Loipen mit Schnee im Umkreis, sortiert nach Fahrzeit Auto oder ÖV
 
 ## Wichtig
@@ -18,7 +18,8 @@ Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht.
 
 ## Datenquellen
 
-- Loipenliste Schweiz: Wikipedia-Liste der Langlaufloipen der Schweiz
+- Loipenliste Schweiz: Wikipedia-Liste der Langlaufloipen der Schweiz, Gebietsliste von Loipen Schweiz / Romandie Ski de Fond, Langlauf-Schneeberichte von MySwitzerland
+- Liechtenstein: tourismus.li
 - Vorarlberg: Websites der Tourismusregionen (bregenzerwald.at, montafon.at, kleinwalsertal.com, lechzuers.com, vorarlberg-alpenregion.at)
 - Wetter und Schnee: Open-Meteo
 - Fahrzeit Auto: OSRM; ÖV: transport.opendata.ch
@@ -26,4 +27,4 @@ Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht.
 
 ## Version
 
-V6 (Dezember 2026). Die App ist eine einzelne Datei: `index.html`.
+V7 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.
