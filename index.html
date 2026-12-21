@@ -161,7 +161,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
         <label class="tog"><input type="checkbox" id="showRed" checked> Rote Punkte anzeigen <small>(zu wenig Schnee)</small></label>
         <p class="msg" id="msg">Gib deinen Standort frei (runder Knopf über der Liste) oder tippe auf «Auf Karte wählen» und dann auf die Karte.</p>
         <ul class="list" id="list"></ul>
-        <p class="note">Prototyp V9: Schweizer Langlaufgebiete aus der Wikipedia-Liste der Schweizer Loipen, ergänzt mit der Gebietsliste von Loipen Schweiz / Romandie Ski de Fond und den Langlauf-Schneeberichten von MySwitzerland, dazu Vorarlberg und Liechtenstein mit Angaben der Tourismusregionen. ÖV-Fahrzeiten nach Österreich sind nur teilweise verfügbar. Die Farben zeigen die Schneelage, geschätzt aus Wettermodell-Daten (Schneehöhe, Temperatur, Regen). Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht – den Link findest du bei jeder Loipe. Karten: © swisstopo, © OpenStreetMap, Satellit © swisstopo / Esri; Ersatzkarte ohne Internet: swisstopo/BFS, Natural Earth.</p>
+        <p class="note">Prototyp V10: Schweizer Langlaufgebiete aus der Wikipedia-Liste der Schweizer Loipen, ergänzt mit der Gebietsliste von Loipen Schweiz / Romandie Ski de Fond und den Langlauf-Schneeberichten von MySwitzerland, dazu Vorarlberg und Liechtenstein mit Angaben der Tourismusregionen. ÖV-Fahrzeiten nach Österreich sind nur teilweise verfügbar. Die Farben zeigen die Schneelage, geschätzt aus Wettermodell-Daten (Schneehöhe, Temperatur, Regen). Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht – den Link findest du bei jeder Loipe. Karten: © swisstopo, © OpenStreetMap, Satellit © swisstopo / Esri; Ersatzkarte ohne Internet: swisstopo/BFS, Natural Earth.</p>
       </div>
       <div id="detView" class="det" hidden></div>
     </div>
@@ -705,8 +705,7 @@ function show(id, keep) {
     <button class="back" id="back">← Zurück zur Liste</button>
     <h2>${esc(l.n)}</h2>
     <p class="reg">${esc(l.r)} ${esc(l.k)} · ${l.z[0] === l.z[1] ? l.z[0] : l.z[0] + '–' + l.z[1]} m ü. M.</p>
-    <span class="badge ${r.c}"><i class="dot ${r.c}"></i>${esc(r.t)}</span>
-    <p class="why">${esc(r.why)}${w && w.demo ? ' (Demo-Wert)' : ''}. Ob die Loipe gespurt und offen ist, zeigt nur der Loipenbericht.</p>
+    <span class="badge ${r.c}" style="margin-bottom:14px"><i class="dot ${r.c}"></i>${esc(r.t)}</span>
     <dl class="facts">
       ${fact('Schneehöhe', w ? Math.round(w.snow * 100) + ' cm' : '–')}
       ${fact('Neuschnee', w ? Math.round(w.neu) + ' cm <small>letzte 2 Tage + heute</small>' : '–')}
