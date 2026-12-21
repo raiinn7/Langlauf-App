@@ -30,4 +30,4 @@ Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht.
 
 ## Version
 
-V13 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.
+V14 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.

@@ -84,7 +84,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
   .grip{display:none}
   .body{padding-top:16px}
 }
-.head h2{font-size:26px;margin:2px 0 6px}
+.head h2{font-size:26px;margin:2px 0 12px}
 .stat{font-size:14px;color:var(--mute);margin:0 0 12px}
 .loc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 @media(max-width:899px){.loc{display:none}}
@@ -137,7 +137,7 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
       <div id="listView">
         <div class="head">
           <h2>Loipen in der Nähe</h2>
-          <p class="stat" id="stat">Verhältnisse für <span id="count"></span> Langlaufgebiete werden geladen …</p>
+          <p class="stat" id="stat" hidden>Verhältnisse für <span id="count"></span> Langlaufgebiete werden geladen …</p>
         </div>
         <div class="loc">
           <button class="btn pri" id="locate">Meinen Standort verwenden</button>
@@ -449,7 +449,7 @@ function rate(id) {
 
 // ---------- Karte ----------
 const mapEl = $('#map');
-if (!window.L) { $('#stat').textContent = 'Die Karte konnte nicht geladen werden. Bitte Internetverbindung prüfen.'; return; }
+if (!window.L) { $('#stat').hidden = false; $('#stat').textContent = 'Die Karte konnte nicht geladen werden. Bitte Internetverbindung prüfen.'; return; }
 const map = L.map(mapEl, {zoomControl:false, minZoom:7, maxBounds:[[45.4, 5.3], [48.2, 11.1]]}).setView([46.82, 8.23], 8);
 L.control.zoom({position:'topright'}).addTo(map);
 L.control.scale({imperial:false, position:'bottomright'}).addTo(map);
@@ -528,12 +528,10 @@ function demoWeather() {
   });
 }
 function status() {
-  const tm = st.time ? st.time.toLocaleTimeString('de-CH', {hour:'2-digit', minute:'2-digit'}) : '';
-  const n = {go:0, warn:0, stop:0}; for (const l of LOIPEN) { const c = rate(l.id).c; if (c in n) n[c]++; }
-  $('#stat').textContent = (st.mode === 'live'
-    ? 'Stand ' + tm + ' (aktualisiert sich alle 10 Min.) · Schnee und Temperatur aus Wettermodell (Open-Meteo). '
-    : 'Offline-Demo: keine Wetterdaten erreichbar, Werte sind erfunden. ')
-    + LOIPEN.length + ' Gebiete: ' + n.go + ' Schnee gut, ' + n.warn + ' knapp, ' + n.stop + ' zu wenig.';
+  // Die Zeile unter «Loipen in der Nähe» erscheint nur noch, wenn keine Wetterdaten erreichbar sind
+  const el = $('#stat');
+  el.hidden = st.mode === 'live';
+  if (!el.hidden) el.textContent = 'Keine Wetterdaten erreichbar: Die Farben der Punkte sind im Moment nur Beispielwerte.';
 }
 
 // ---------- Anreise ----------
