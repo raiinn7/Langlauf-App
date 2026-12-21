@@ -97,9 +97,10 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
 .btn{border:1px solid var(--line);background:var(--soft);border-radius:10px;min-height:44px;padding:0 14px;font-weight:600;cursor:pointer}
 .btn.pri{background:var(--me);border-color:var(--me);color:#fff}
 .btn.on{outline:3px solid var(--me)}
-.ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:10px}
-.ctl label{font-size:13px;color:var(--mute);display:grid;gap:2px}
-.ctl select{font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--soft);padding:0 10px}
+.travel{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;margin-bottom:10px}
+.travel button{border:0;background:none;min-height:44px;border-radius:9px;font-weight:600;font-size:16px;cursor:pointer;color:var(--mute)}
+.travel button .ico{width:20px;height:20px;vertical-align:-4px}
+.travel button[aria-pressed=true]{background:var(--night);color:#fff}
 .tog{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 10px;font-weight:600;cursor:pointer}
 .tog input{width:22px;height:22px;accent-color:var(--me);margin:0}
 .tog small{color:var(--mute);font-weight:500}
@@ -153,28 +154,14 @@ h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,system-ui,sans-serif;line-he
           <button class="btn pri" id="locate">Meinen Standort verwenden</button>
           <button class="btn" id="pick">Auf Karte wählen</button>
         </div>
-        <div class="ctl">
-          <label>Umkreis (Luftlinie)
-            <select id="radius">
-              <option value="25">25 km</option>
-              <option value="50">50 km</option>
-              <option value="100" selected>100 km</option>
-              <option value="200">200 km</option>
-              <option value="400">ganze Schweiz</option>
-            </select>
-          </label>
-          <label>Sortieren nach
-            <select id="sort">
-              <option value="auto">Fahrzeit Auto</option>
-              <option value="oev">Fahrzeit ÖV</option>
-              <option value="km">Distanz</option>
-            </select>
-          </label>
+        <div class="travel" role="group" aria-label="Anreise mit">
+          <button id="tr-auto" data-tr="auto" aria-pressed="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.3L19 11h.5A1.5 1.5 0 0 1 21 12.5V17h-2v1.5a1 1 0 0 1-2 0V17H7v1.5a1 1 0 0 1-2 0V17H3v-4.5A1.5 1.5 0 0 1 4.5 11zm2.2 0h9.6l-1.2-3.3a.5.5 0 0 0-.5-.3h-6.2a.5.5 0 0 0-.5.3zM6.5 15a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zm11 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"/></svg> Auto</button>
+          <button id="tr-oev" data-tr="oev" aria-pressed="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a3 3 0 0 1 3 3v9a3 3 0 0 1-2.2 2.9L19.5 21h-2.3l-1.5-3H8.3l-1.5 3H4.5l1.7-3.1A3 3 0 0 1 4 15V6a3 3 0 0 1 3-3zm-1 4v4h12V7zm2 9a1.3 1.3 0 1 0 0-2.6A1.3 1.3 0 0 0 8 16zm8 0a1.3 1.3 0 1 0 0-2.6 1.3 1.3 0 0 0 0 2.6z"/></svg> ÖV</button>
         </div>
         <label class="tog"><input type="checkbox" id="showRed" checked> Rote Punkte anzeigen <small>(zu wenig Schnee)</small></label>
         <p class="msg" id="msg">Gib deinen Standort frei (runder Knopf über der Liste) oder tippe auf «Auf Karte wählen» und dann auf die Karte.</p>
         <ul class="list" id="list"></ul>
-        <p class="note">Prototyp V8: Schweizer Langlaufgebiete aus der Wikipedia-Liste der Schweizer Loipen, ergänzt mit der Gebietsliste von Loipen Schweiz / Romandie Ski de Fond und den Langlauf-Schneeberichten von MySwitzerland, dazu Vorarlberg und Liechtenstein mit Angaben der Tourismusregionen. ÖV-Fahrzeiten nach Österreich sind nur teilweise verfügbar. Die Farben zeigen die Schneelage, geschätzt aus Wettermodell-Daten (Schneehöhe, Temperatur, Regen). Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht – den Link findest du bei jeder Loipe. Karten: © swisstopo, © OpenStreetMap, Satellit © swisstopo / Esri; Ersatzkarte ohne Internet: swisstopo/BFS, Natural Earth.</p>
+        <p class="note">Prototyp V9: Schweizer Langlaufgebiete aus der Wikipedia-Liste der Schweizer Loipen, ergänzt mit der Gebietsliste von Loipen Schweiz / Romandie Ski de Fond und den Langlauf-Schneeberichten von MySwitzerland, dazu Vorarlberg und Liechtenstein mit Angaben der Tourismusregionen. ÖV-Fahrzeiten nach Österreich sind nur teilweise verfügbar. Die Farben zeigen die Schneelage, geschätzt aus Wettermodell-Daten (Schneehöhe, Temperatur, Regen). Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht – den Link findest du bei jeder Loipe. Karten: © swisstopo, © OpenStreetMap, Satellit © swisstopo / Esri; Ersatzkarte ohne Internet: swisstopo/BFS, Natural Earth.</p>
       </div>
       <div id="detView" class="det" hidden></div>
     </div>
@@ -442,9 +429,9 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 $('#count').textContent = LOIPEN.length;
 
-const st = {red:true, filter:'alle', radius:100, sort:'auto', type:'karte', me:null, w:{}, mode:'', time:null, car:{}, oev:{}, near:{}, from:undefined, sel:null, pick:false, oevBusy:false};
-try { const s = JSON.parse(localStorage.getItem('langlauf-v1') || '{}'); if (s.filter) st.filter = s.filter; if (s.radius) st.radius = +s.radius; if (s.sort) st.sort = s.sort; if (s.type) st.type = s.type; if (s.red === false) st.red = false; } catch (e) {}
-const save = () => { try { localStorage.setItem('langlauf-v1', JSON.stringify({filter:st.filter, radius:st.radius, sort:st.sort, type:st.type, red:st.red})); } catch (e) {} };
+const st = {red:true, filter:'alle', travel:'auto', type:'karte', me:null, w:{}, mode:'', time:null, car:{}, oev:{}, near:{}, from:undefined, sel:null, pick:false, oevBusy:false};
+try { const s = JSON.parse(localStorage.getItem('langlauf-v1') || '{}'); if (s.travel === 'oev' || s.sort === 'oev') st.travel = 'oev'; if (s.type) st.type = s.type; if (s.red === false) st.red = false; } catch (e) {}
+const save = () => { try { localStorage.setItem('langlauf-v1', JSON.stringify({travel:st.travel, type:st.type, red:st.red})); } catch (e) {} };
 
 const ICON = {
   car: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l1.6-4.3A2 2 0 0 1 8.5 5h7a2 2 0 0 1 1.9 1.3L19 11h.5A1.5 1.5 0 0 1 21 12.5V17h-2v1.5a1 1 0 0 1-2 0V17H7v1.5a1 1 0 0 1-2 0V17H3v-4.5A1.5 1.5 0 0 1 4.5 11zm2.2 0h9.6l-1.2-3.3a.5.5 0 0 0-.5-.3h-6.2a.5.5 0 0 0-.5.3zM6.5 15a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4zm11 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4z"/></svg>',
@@ -615,7 +602,8 @@ function status() {
 const est = air => ({min:air * 1.35 / 65 * 60 + 5, km:air * 1.35, est:true});
 async function nearby() {
   if (!st.me) { renderList(); return; }
-  const c = LOIPEN.map(l => ({l, air:hav(st.me, l)})).filter(x => x.air <= st.radius && !st.car[x.l.id]).sort((a, b) => a.air - b.air).slice(0, 90);
+  const near = LOIPEN.map(l => ({l, air:hav(st.me, l)})).sort((a, b) => a.air - b.air).slice(0, 60);
+  const c = near.filter(x => !st.car[x.l.id]);
   if (c.length) {
     renderList();
     try {
@@ -626,7 +614,7 @@ async function nearby() {
       c.forEach((x, i) => { const du = j.durations[0][i + 1], di = j.distances[0][i + 1]; st.car[x.l.id] = du == null ? est(x.air) : {min:du / 60, km:di / 1000}; });
     } catch (e) { c.forEach(x => { st.car[x.l.id] = est(x.air); }); }
   }
-  for (const l of LOIPEN) if (!st.car[l.id] && hav(st.me, l) <= st.radius) st.car[l.id] = est(hav(st.me, l));
+  for (const x of near) if (!st.car[x.l.id]) st.car[x.l.id] = est(x.air);
   renderList();
   loadOev();
 }
@@ -660,7 +648,7 @@ async function loadOev() {
   st.oevBusy = true;
   try {
     for (;;) {
-      const n = st.sort === 'oev' ? 25 : 8;
+      const n = st.travel === 'oev' ? LIST_N : 8;
       const next = rows().slice(0, n).find(x => !(x.l.id in st.oev));
       if (!next) break;
       const p = oevFor(next.l); renderList(); await p; renderList();
@@ -672,11 +660,13 @@ async function loadOev() {
 // ---------- Liste ----------
 const carMin = x => (st.car[x.l.id] ? st.car[x.l.id].min : x.air * 1.5);
 const oevMin = x => { const o = st.oev[x.l.id]; return o && o.min != null ? o.min : 1e9; };
+const LIST_N = 30; // die nächsten 30 Loipen, dann nach Fahrzeit sortiert
 function rows() {
   if (!st.me) return [];
   return LOIPEN.filter(vis).map(l => ({l, air:hav(st.me, l), r:rate(l.id)}))
-    .filter(x => x.air <= st.radius && (x.r.c === 'go' || x.r.c === 'warn' || (st.red && x.r.c === 'stop')))
-    .sort((a, b) => st.sort === 'km' ? a.air - b.air : st.sort === 'oev' ? oevMin(a) - oevMin(b) || carMin(a) - carMin(b) : carMin(a) - carMin(b));
+    .filter(x => x.r.c === 'go' || x.r.c === 'warn' || (st.red && x.r.c === 'stop'))
+    .sort((a, b) => a.air - b.air).slice(0, LIST_N)
+    .sort((a, b) => st.travel === 'oev' ? oevMin(a) - oevMin(b) || carMin(a) - carMin(b) : carMin(a) - carMin(b));
 }
 function carTxt(id) { const c = st.car[id]; return c ? (c.est ? '≈ ' : '') + fmtMin(c.min) + ' · ' + fmtKm(c.km) : '…'; }
 function oevTxt(id, long) {
@@ -691,11 +681,13 @@ function renderList() {
   if (!st.me) { ul.innerHTML = ''; return; }
   if (!st.time) { ul.innerHTML = '<li class="msg">Verhältnisse werden geladen …</li>'; return; }
   const rs = rows();
-  if (!rs.length) { ul.innerHTML = '<li class="msg">Im gewählten Umkreis gibt es keine passende Loipe. Vergrössere den Umkreis' + (st.red ? '' : ' oder blende die roten Punkte ein') + '.</li>'; return; }
+  if (!rs.length) { ul.innerHTML = '<li class="msg">Keine passende Loipe gefunden.' + (st.red ? '' : ' Blende die roten Punkte ein, um mehr zu sehen.') + '</li>'; return; }
   ul.innerHTML = rs.map(x => `<li><button class="row" data-id="${esc(x.l.id)}">
       <i class="dot ${x.r.c}"></i>
       <span><b>${esc(x.l.n)}</b><small>${esc(x.l.r)} ${esc(x.l.k)} · ${fmtKm(x.air)} Luftlinie</small></span>
-      <span class="tt"><strong>${ICON.car}${esc(carTxt(x.l.id).split(' · ')[0])}</strong><br>${ICON.train}${esc(oevTxt(x.l.id) || '·')}</span>
+      <span class="tt">${st.travel === 'oev'
+        ? `<strong>${ICON.train}${esc(oevTxt(x.l.id) || '…')}</strong><br>${ICON.car}${esc(carTxt(x.l.id).split(' · ')[0])}`
+        : `<strong>${ICON.car}${esc(carTxt(x.l.id).split(' · ')[0])}</strong><br>${ICON.train}${esc(oevTxt(x.l.id) || '·')}`}</span>
     </button></li>`).join('');
 }
 
@@ -786,10 +778,13 @@ grip.onclick = () => { if (grip.dataset.dragged) { delete grip.dataset.dragged; 
 $('#fab').onclick = () => $('#locate').click();
 $('#showRed').checked = st.red;
 $('#showRed').onchange = e => { st.red = e.target.checked; save(); drawMarkers(); renderList(); loadOev(); };
-$('#radius').value = String(st.radius);
-$('#sort').value = st.sort;
-$('#radius').onchange = e => { st.radius = +e.target.value; save(); nearby(); };
-$('#sort').onchange = e => { st.sort = e.target.value; save(); renderList(); loadOev(); };
+function setTravel(t) {
+  st.travel = t; save();
+  for (const b of document.querySelectorAll('.travel button')) b.setAttribute('aria-pressed', String(b.dataset.tr === t));
+  renderList(); loadOev();
+}
+for (const b of document.querySelectorAll('.travel button')) b.onclick = () => setTravel(b.dataset.tr);
+setTravel(st.travel);
 $('#list').onclick = e => { const b = e.target.closest('.row'); if (b) show(b.dataset.id); };
 $('#locate').onclick = () => {
   if (!navigator.geolocation) { showMsg('Dieses Gerät kann keinen Standort liefern. Tippe auf «Auf Karte wählen» und dann auf die Karte.'); return; }

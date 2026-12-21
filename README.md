@@ -9,7 +9,7 @@ Gemacht fürs Smartphone (läuft auch auf dem Laptop). Auf dem Handy über «Zum
 - 219 Langlaufgebiete in der Schweiz, 24 in Vorarlberg und 1 in Liechtenstein, Farben nach geschätzter Schneelage; rote Punkte ein- und ausblendbar
 - Detail pro Loipe: Schneehöhe, Neuschnee, Temperatur, Länge, Höhendifferenz, Anreise, Links zu Loipenbericht (bergfex), Schneebericht (MySwitzerland) und Website der Region
 - Liste unten zum Hochziehen, runder Standort-Knopf, ausgewählte Loipe auf der Karte mit Namen markiert
-- Eigener Standort und Liste der Loipen mit Schnee im Umkreis, sortiert nach Fahrzeit Auto oder ÖV
+- Eigener Standort und Liste der 30 nächsten Loipen, sortiert nach Fahrzeit; Knopf zum Umschalten Auto / ÖV
 
 ## Wichtig
 
@@ -27,4 +27,4 @@ Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht.
 
 ## Version
 
-V8 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.
+V9 (Dezember 2026). Die App ist `index.html`; dazu `manifest.webmanifest` und die App-Symbole `icon-*.png` für den Home-Bildschirm.
