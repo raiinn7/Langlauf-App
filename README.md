@@ -5,8 +5,8 @@ Läuft im Browser auf Laptop, iPhone und Android; auf dem Handy über «Zum Home
 
 ## Funktionen
 
-- Karte mit Umschalter Karte / Winterkarte / Satellit (swisstopo, OpenStreetMap, Esri) und eigener Grundkarte als Ersatz
-- 191 Langlaufgebiete in der Schweiz und 21 in Vorarlberg, Farben nach geschätzter Schneelage
+- Karte mit Umschalter Karte / Grafik / Satellit (swisstopo, OpenStreetMap, Esri; Grafik = eigene Grundkarte ohne Internet-Kacheln)
+- 191 Langlaufgebiete in der Schweiz, 21 in Vorarlberg und 1 in Liechtenstein, Farben nach geschätzter Schneelage
 - Filter: alle / klassisch / skating
 - Detail pro Loipe: Schneehöhe, Neuschnee, Temperatur, Länge, Höhendifferenz, Anreise, Links zu Loipenbericht (bergfex), Schneebericht (MySwitzerland) und Website der Region
 - Eigener Standort und Liste der Loipen mit Schnee im Umkreis, sortiert nach Fahrzeit Auto oder ÖV
@@ -26,4 +26,4 @@ Ob eine Loipe gespurt und offen ist, steht nur im offiziellen Loipenbericht.
 
 ## Version
 
-V5 (Dezember 2026). Die App ist eine einzelne Datei: `index.html`.
+V6 (Dezember 2026). Die App ist eine einzelne Datei: `index.html`.
